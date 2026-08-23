@@ -19,7 +19,7 @@ export function Header() {
     <header className="sticky top-0 z-40 w-full apple-glass border-b border-slate-200/80 bg-white/90 transition-all duration-300">
       <TopNationStripe />
 
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Left: Brand Monogram & Title */}
         <div className="flex items-center gap-3">
           <button

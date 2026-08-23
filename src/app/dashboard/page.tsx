@@ -76,13 +76,13 @@ export default function DashboardPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-50/60 text-slate-900 flex flex-col font-sans">
       <Header />
 
-      <div className="flex-1 flex max-w-[1600px] w-full mx-auto">
+      <div className="flex-1 flex max-w-[1760px] w-full mx-auto gap-6 px-4 sm:px-6 lg:px-8 py-5">
         <Sidebar />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 min-w-0 bg-white">
+        <main className="flex-1 p-5 sm:p-6 lg:p-8 space-y-8 min-w-0 bg-white rounded-3xl border border-slate-200/80 shadow-2xs">
           {/* Top Bar Header & Controls */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
             <div>

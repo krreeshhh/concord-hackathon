@@ -161,8 +161,8 @@ export function CitizenSidebar({ onSelectSample, samples = [] }: CitizenSidebarP
 
   return (
     <>
-      {/* Desktop Persistent Citizen Sidebar */}
-      <aside className="hidden lg:flex flex-col w-72 shrink-0 border-r border-slate-200/80 bg-white sticky top-[105px] h-[calc(100vh-105px)] justify-between overflow-y-auto">
+      {/* Desktop Persistent Separated Citizen Sidebar Card */}
+      <aside className="hidden lg:flex flex-col w-72 shrink-0 rounded-3xl bg-white border border-slate-200/90 shadow-sm sticky top-[96px] h-[calc(100vh-120px)] justify-between overflow-y-auto">
         {sidebarContent}
         {bottomDisclaimer}
       </aside>

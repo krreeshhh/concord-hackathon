@@ -142,14 +142,14 @@ export default function SubmitPage() {
   const nationSamples = (SAMPLE_CHIPS as any)[activeNation.country_code] || SAMPLE_CHIPS.IND;
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-50/60 text-slate-900 flex flex-col font-sans">
       <Header />
 
-      <div className="flex-1 flex max-w-[1600px] w-full mx-auto">
+      <div className="flex-1 flex max-w-[1760px] w-full mx-auto gap-6 px-4 sm:px-6 lg:px-8 py-5">
         <CitizenSidebar onSelectSample={handleSelectSample} samples={nationSamples} />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 min-w-0 bg-white">
-          <div className="max-w-4xl mx-auto space-y-8">
+        <main className="flex-1 p-5 sm:p-6 lg:p-8 space-y-8 min-w-0 bg-white rounded-3xl border border-slate-200/80 shadow-2xs">
+          <div className="w-full space-y-8">
             {/* Page Title */}
             <div className="text-center space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 shadow-2xs">
