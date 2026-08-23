@@ -21,7 +21,6 @@ export function Sidebar() {
 
   const navItems = [
     { label: 'Overview & Priority Pipeline', href: '/dashboard', icon: Building2 },
-    { label: 'Public Citizen Intake', href: '/submit', icon: Users }
   ];
 
   const sidebarContent = (

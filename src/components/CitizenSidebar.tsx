@@ -5,18 +5,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useNation } from '@/contexts/NationContext';
 import { useSidebar } from '@/contexts/SidebarContext';
+import { SourceBadge } from '@/components/SourceBadge';
 import { 
   Building2, 
   Users, 
-  X,
-  Sparkles,
-  CheckCircle2,
-  FileText
+  X, 
+  Sparkles, 
+  CheckCircle2, 
+  FileText 
 } from 'lucide-react';
 
 interface CitizenSidebarProps {
-  onSelectSample?: (sample: { label: string; channel: string; text: string; district: string }) => void;
-  samples?: Array<{ label: string; channel: string; text: string; district: string }>;
+  onSelectSample?: (sample: any) => void;
+  samples?: Array<any>;
 }
 
 export function CitizenSidebar({ onSelectSample, samples = [] }: CitizenSidebarProps) {
@@ -70,19 +71,6 @@ export function CitizenSidebar({ onSelectSample, samples = [] }: CitizenSidebarP
           <Users className="w-4 h-4" />
           <span>Submit Representation</span>
         </Link>
-
-        <Link
-          href="/dashboard"
-          onClick={closeSidebar}
-          className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all apple-press ${
-            pathname === '/dashboard'
-              ? 'bg-primary text-white shadow-xs font-bold'
-              : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
-          }`}
-        >
-          <Building2 className="w-4 h-4" />
-          <span>Government Priority Board</span>
-        </Link>
       </div>
 
       {/* Quick Template Presets */}
@@ -104,17 +92,20 @@ export function CitizenSidebar({ onSelectSample, samples = [] }: CitizenSidebarP
                   onSelectSample(s);
                   closeSidebar();
                 }}
-                className="w-full text-left p-2.5 rounded-2xl border border-slate-200/80 bg-slate-50 hover:bg-emerald-50/60 hover:border-emerald-300 transition-all apple-press group cursor-pointer text-xs"
+                className="w-full text-left p-3 rounded-2xl border border-slate-200/80 bg-slate-50 hover:bg-emerald-50/60 hover:border-emerald-300 transition-all apple-press group cursor-pointer text-xs space-y-1.5 shadow-2xs"
               >
                 <div className="flex items-center justify-between font-bold text-slate-800 group-hover:text-emerald-900">
-                  <span className="line-clamp-1">{s.label}</span>
-                  <span className="text-[10px] font-medium text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200">
-                    {s.channel}
-                  </span>
+                  <span className="line-clamp-1 text-xs">{s.label}</span>
+                  <SourceBadge channel={s.channel} size="sm" />
                 </div>
-                <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5 font-mono">
-                  {s.district}
-                </p>
+                <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                  <span className="truncate max-w-[140px]">{s.district}</span>
+                  {s.badge && (
+                    <span className="text-emerald-800 bg-white px-1.5 py-0.5 rounded-md border border-slate-200 text-[9px] font-bold">
+                      {s.badge}
+                    </span>
+                  )}
+                </div>
               </button>
             ))}
           </div>

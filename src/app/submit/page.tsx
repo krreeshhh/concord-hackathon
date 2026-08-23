@@ -18,56 +18,189 @@ import {
   ArrowRight, 
   RotateCcw,
   BookOpen,
-  Database
+  Database,
+  MessageSquare,
+  Mic,
+  Camera,
+  Scroll,
+  Users,
+  Globe,
+  Play,
+  Pause,
+  MapPin,
+  Sparkles,
+  CheckCheck
 } from 'lucide-react';
 
-const SAMPLE_CHIPS = {
+const SIMULATION_CHANNELS = [
+  { id: 'WhatsApp', label: 'WhatsApp', icon: Send, color: 'text-emerald-700 bg-emerald-50 border-emerald-300' },
+  { id: 'SMS', label: 'SMS Shortcode', icon: MessageSquare, color: 'text-sky-700 bg-sky-50 border-sky-300' },
+  { id: 'Voice', label: 'Voice Helpline', icon: Mic, color: 'text-blue-700 bg-blue-50 border-blue-300' },
+  { id: 'Petition Letter', label: 'Written Petition', icon: Scroll, color: 'text-indigo-700 bg-indigo-50 border-indigo-300' },
+  { id: 'Photo', label: 'Field Photo', icon: Camera, color: 'text-purple-700 bg-purple-50 border-purple-300' },
+  { id: 'Public Meeting', label: 'Gram Sabha', icon: Users, color: 'text-amber-700 bg-amber-50 border-amber-300' },
+  { id: 'Gov Portal', label: 'Web Portal', icon: Globe, color: 'text-slate-700 bg-slate-100 border-slate-300' },
+];
+
+const COMPREHENSIVE_SAMPLES: Record<string, any[]> = {
   IND: [
     {
-      label: '🇮🇳 Drinking Water (Hindi)',
-      channel: 'Voice',
-      text: 'हमारे गांव सेवापुरी में 300 से अधिक अनुसूचित जाति परिवार रहते हैं। यहां का हैंडपंप खराब है और पानी में फ्लोराइड आ रहा है। एक गहरा सौर ऊर्जा नलकूप और पाइपलाइन चाहिए।',
-      district: 'Varanasi, Uttar Pradesh'
-    },
-    {
-      label: '🇮🇳 School Science Lab (Tamil)',
-      channel: 'Petition Letter',
-      text: 'மேலூர் அரசு ஆதிதிராவிடர் நல மேல்நிலைப் பள்ளியில் 450 மாணவ மாணவிகள் படிக்கின்றனர். இங்கு அறிவியல் ஆய்வகம் மற்றும் 2 கூடுதல் வகுப்பறைகள் அமைத்து தர வேண்டும்.',
-      district: 'Madurai, Tamil Nadu'
-    },
-    {
-      label: '🇮🇳 Hill Link Culvert (English)',
+      id: 'ind-1',
+      label: 'WhatsApp Voice (Hindi): Water Crisis',
       channel: 'WhatsApp',
-      text: 'The Meppadi hill tribal settlement road was washed away during torrential monsoon rains. 80 tribal families are isolated. Need a reinforced concrete culvert.',
-      district: 'Wayanad, Kerala'
+      category: 'Drinking Water',
+      name: 'Ram Charan (Sewapuri Ward Rep)',
+      text: 'हमारे गांव सेवापुरी ब्लॉक में 300 से अधिक अनुसूचित जाति परिवार रहते हैं। यहां का हैंडपंप 6 महीने से खराब है और पानी में फ्लोराइड आ रहा है। एक गहरा सौर ऊर्जा नलकूप और पाइपलाइन की सख्त जरूरत है।',
+      district: 'Varanasi, Uttar Pradesh',
+      meta: 'WhatsApp Voice Audio (0:42) • +91 98401 23456',
+      badge: 'SC Habitation Quota'
     },
     {
-      label: '🇮🇳 Private Shop Work (Ineligible)',
-      channel: 'Direct Rep',
-      text: 'Grant ₹5 Lakhs from government funds to build a boundary wall and new roof for my private commercial grocery store in the town market.',
-      district: 'Varanasi, Uttar Pradesh'
+      id: 'ind-2',
+      label: 'SMS Grievance (Tamil): Science Lab',
+      channel: 'SMS',
+      category: 'Education Infrastructure',
+      name: 'M. Selvam (School PTA President)',
+      text: 'மேலூர் அரசு ஆதிதிராவிடர் நல மேல்நிலைப் பள்ளியில் 450 மாணவ மாணவிகள் படிக்கின்றனர். இங்கு அறிவியல் ஆய்வகம் மற்றும் 2 கூடுதல் வகுப்பறைகள் அமைத்து தர வேண்டும்.',
+      district: 'Madurai, Tamil Nadu',
+      meta: 'SMS via 1905 Citizen Shortcode • +91 94432 88910',
+      badge: 'STEM Laboratory'
+    },
+    {
+      id: 'ind-3',
+      label: 'IVR Helpline (English): Hill Culvert',
+      channel: 'Voice',
+      category: 'Roads & Bridges',
+      name: 'Amina Joseph (Meppadi Resident)',
+      text: 'The Meppadi hill tribal settlement road was washed away during torrential monsoon rains. 80 tribal families are isolated. Need a reinforced concrete culvert and approach road urgently.',
+      district: 'Wayanad, Kerala',
+      meta: 'Recorded Call #IVR-8821 (1:14) • Citizen Toll-Free',
+      badge: 'Tribal Area Priority'
+    },
+    {
+      id: 'ind-4',
+      label: 'Written Petition (Hindi): PHC Ambulance',
+      channel: 'Petition Letter',
+      category: 'Public Health & Sanitation',
+      name: 'Sewapuri Gram Panchayat Board',
+      text: 'सेवापुरी प्राथमिक स्वास्थ्य केंद्र (PHC) में गंभीर मरीजों और गर्भवती महिलाओं के लिए 24 घंटे बुनियादी जीवन रक्षक एम्बुलेंस एवं 10 बिस्तरों वाले वार्ड विस्तार की तत्काल आवश्यकता है।',
+      district: 'Varanasi, Uttar Pradesh',
+      meta: 'Formal Gram Sabha Stamped Memo Ref: GS/2026/044',
+      badge: 'Health Sub-Centre'
+    },
+    {
+      id: 'ind-5',
+      label: 'Field Photo (English): Defunct Tank',
+      channel: 'Photo',
+      category: 'Drinking Water',
+      name: 'Ramesh Patel (Community Surveyor)',
+      text: 'Defunct 20,000L community overhead tank at Pindra block junction showing structural cracks and dried borewell. 420 households currently fetching water from 3km away.',
+      district: 'Varanasi, Uttar Pradesh',
+      meta: 'Field Photo Upload (GPS: 25.4121° N, 82.8834° E)',
+      badge: 'Geo-Inspected'
+    },
+    {
+      id: 'ind-6',
+      label: 'Gram Sabha (Hindi): Solar Lighting',
+      channel: 'Public Meeting',
+      category: 'Renewable Energy',
+      name: 'Kamrup Rural Development Committee',
+      text: 'ग्राम सभा की बैठक में सर्वसम्मति से प्रस्ताव पारित: मुख्य बाजार चौराहे से प्राथमिक विद्यालय तक 20 सोलर स्ट्रीट लाइटें लगाई जाएं ताकि रात्रि में सुरक्षा सुनिश्चित हो सके।',
+      district: 'Kamrup, Assam',
+      meta: 'Resolution #4/2026 Passed by 68 Attending Villagers',
+      badge: 'Solar Lighting'
+    },
+    {
+      id: 'ind-7',
+      label: 'Commercial Work (Ineligible Test)',
+      channel: 'Gov Portal',
+      category: 'Private Works',
+      name: 'K. Agarwal (Private Merchant)',
+      text: 'Grant ₹5 Lakhs from government funds to build a boundary wall and new tile roof for my private commercial grocery retail shop in the town market.',
+      district: 'Varanasi, Uttar Pradesh',
+      meta: 'Web Submission • Portal ID: CIT-IND-8910',
+      badge: 'Statutory Exclusion Test'
     }
   ],
   ZAF: [
     {
-      label: '🇿🇦 Communal Water Reticulation (Zulu)',
-      channel: 'Voice',
-      text: 'Sidinga amapayipi amanzi ahlanzekile kanye namathangi omphakathi e-Inanda Ward 44. Imindeni engaphezu kuka-600 ayinawo amanzi ahlanzekile.',
-      district: 'eThekwini Metropolitan, KwaZulu-Natal'
+      id: 'zaf-1',
+      label: 'WhatsApp Voice (Zulu): Bulk Water',
+      channel: 'WhatsApp',
+      category: 'Basic Water Supply',
+      name: 'Themba Khumalo (Ward 44 Committee)',
+      text: 'Sidinga amapayipi amanzi ahlanzekile kanye namathangi omphakathi e-Inanda Ward 44. Imindeni engaphezu kuka-600 ayinawo amanzi ahlanzekile ngenxa yomthombo owomile.',
+      district: 'eThekwini Metropolitan, KwaZulu-Natal',
+      meta: 'WhatsApp Voice Audio (0:54) • +27 82 555 1290',
+      badge: 'Indigent Water Quota'
     },
     {
-      label: '🇿🇦 VIP Sanitation Latrines (English)',
-      channel: 'Public Meeting',
+      id: 'zaf-2',
+      label: 'SMS Alert (English): VIP Sanitation',
+      channel: 'SMS',
+      category: 'Sanitation',
+      name: 'Principal M. Sithole (Moletjie School)',
       text: 'The rural primary school and community creche in Moletjie village has dangerous collapsed pit latrines. Urgent ventilated improved pit (VIP) sanitation facility required for 380 children.',
-      district: 'Capricorn District, Limpopo'
+      district: 'Capricorn District, Limpopo',
+      meta: 'SMS via CoGTA Municipal Hotkey 31022',
+      badge: 'VIP Latrine Sanitation'
+    },
+    {
+      id: 'zaf-3',
+      label: 'IVR Helpline (Xhosa): Stormwater',
+      channel: 'Voice',
+      category: 'Municipal Roads',
+      name: 'Nelson Mandela Bay Resident Action',
+      text: 'Stormwater overflow is regularly flooding Gqeberha secondary access road causing severe structural erosion and isolating 500 informal settlement households.',
+      district: 'Nelson Mandela Bay, Eastern Cape',
+      meta: 'Recorded Municipal Helpline Call #ZAF-4412',
+      badge: 'Stormwater Infrastructure'
+    },
+    {
+      id: 'zaf-4',
+      label: 'Ward Resolution (English): ECD Center',
+      channel: 'Public Meeting',
+      category: 'Community Facilities',
+      name: 'Cape Winelands Farmworkers Council',
+      text: 'Construct a multi-purpose early childhood development (ECD) center and satellite primary health post for 250 seasonal agricultural worker families.',
+      district: 'Cape Winelands, Western Cape',
+      meta: 'Council Minute Item #12/B • 92 Signatories',
+      badge: 'ECD Community Center'
+    },
+    {
+      id: 'zaf-5',
+      label: 'Commercial Farm (Ineligible Test)',
+      channel: 'Gov Portal',
+      category: 'Private Works',
+      name: 'J. Van Der Merwe (Private Farm Owner)',
+      text: 'Municipal grant of R450,000 requested to pave private gravel driveway inside commercial vineyard tourist tasting facility.',
+      district: 'Cape Winelands, Western Cape',
+      meta: 'Portal Submission • Case #ZA-9912',
+      badge: 'MIG Exclusion Test'
     }
   ],
   BRA: [
     {
-      label: '🇧🇷 Quilombola Road (Portuguese)',
-      channel: 'Gov Portal',
-      text: 'Precisamos de pavimentação na estrada vicinal que conecta a comunidade quilombola ao posto de saúde da família.',
-      district: 'Salvador, Bahia'
+      id: 'bra-1',
+      label: 'WhatsApp (Portuguese): Estrada Vicinal',
+      channel: 'WhatsApp',
+      category: 'Roads & Infrastructure',
+      name: 'Associação Comunitária Quilombola',
+      text: 'Precisamos de pavimentação na estrada vicinal que conecta a comunidade quilombola ao posto de saúde da família. Em dias de chuva o transporte escolar não consegue passar.',
+      district: 'Salvador, Bahia',
+      meta: 'WhatsApp Mensagem de Voz (0:36) • +55 71 9988-1234',
+      badge: 'Comunidade Tradicional'
+    },
+    {
+      id: 'bra-2',
+      label: 'SMS (Portuguese): Purificação Solar',
+      channel: 'SMS',
+      category: 'Drinking Water',
+      name: 'Líder Comunitário Manaus',
+      text: 'Comunidade ribeirinha precisa de sistema de captação e purificação de água movido a energia solar para 120 famílias sem acesso à água tratada.',
+      district: 'Manaus, Amazonas',
+      meta: 'SMS via Central Cidadão 156',
+      badge: 'Água Ribeirinha'
     }
   ]
 };
@@ -76,23 +209,40 @@ export default function SubmitPage() {
   const { nations, activeNation, setActiveNationCode, activeRuleset, districts } = useNation();
 
   const [formData, setFormData] = useState({
-    name: 'Citizen Representation',
-    channel: 'Voice',
+    name: 'Ram Charan (Sewapuri Ward Rep)',
+    channel: 'WhatsApp',
     district: districts[0] || 'Varanasi, Uttar Pradesh',
-    raw_text: ''
+    raw_text: 'हमारे गांव सेवापुरी ब्लॉक में 300 से अधिक अनुसूचित जाति परिवार रहते हैं। यहां का हैंडपंप 6 महीने से खराब है और पानी में फ्लोराइड आ रहा है। एक गहरा सौर ऊर्जा नलकूप और पाइपलाइन की सख्त जरूरत है।'
   });
 
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [pipelineStage, setPipelineStage] = useState(1);
+  const [selectedChannelTab, setSelectedChannelTab] = useState<string>('ALL');
+  const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
+  const [isProcessing, setIsProcessing] = useState<boolean>(false);
+  const [pipelineStage, setPipelineStage] = useState<number>(1);
   const [resultRequest, setResultRequest] = useState<CitizenRequest | null>(null);
 
-  const handleSelectSample = (sample: { label: string; channel: string; text: string; district: string }) => {
+  const nationSamples = COMPREHENSIVE_SAMPLES[activeNation.country_code] || COMPREHENSIVE_SAMPLES.IND;
+
+  const filteredSamples = selectedChannelTab === 'ALL'
+    ? nationSamples
+    : nationSamples.filter(s => s.channel.toLowerCase() === selectedChannelTab.toLowerCase());
+
+  const handleSelectSample = (sample: any) => {
     setFormData({
-      ...formData,
+      name: sample.name || 'Citizen Representation',
       channel: sample.channel,
       district: sample.district,
       raw_text: sample.text
     });
+    setIsPlayingAudio(false);
+  };
+
+  const handleChannelSelect = (channelId: string) => {
+    setFormData(prev => ({ ...prev, channel: channelId }));
+    const matchingSample = nationSamples.find(s => s.channel.toLowerCase() === channelId.toLowerCase());
+    if (matchingSample) {
+      handleSelectSample(matchingSample);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -137,9 +287,8 @@ export default function SubmitPage() {
       raw_text: ''
     });
     setPipelineStage(1);
+    setIsPlayingAudio(false);
   };
-
-  const nationSamples = (SAMPLE_CHIPS as any)[activeNation.country_code] || SAMPLE_CHIPS.IND;
 
   return (
     <div className="min-h-screen bg-slate-50/60 text-slate-900 flex flex-col font-sans">
@@ -307,38 +456,252 @@ export default function SubmitPage() {
           </div>
         )}
 
-        {/* Input Form */}
+        {/* Omni-Channel Intake Studio */}
         {!isProcessing && !resultRequest && (
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
-            {/* Quick Simulation Chips with Press Feedback */}
-            <div className="space-y-2">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
-                Quick Simulation Templates ({activeNation.country_name})
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {nationSamples.map((sample: any, idx: number) => (
+          <div className="space-y-6">
+            {/* Channel Selector Tab Strip */}
+            <div className="space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  1. Select Ingestion Channel Simulation
+                </span>
+                <span className="text-[11px] text-slate-400 font-medium">
+                  All channels normalize multilingual scripts into structured pipeline schema
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+                {SIMULATION_CHANNELS.map((ch) => {
+                  const Icon = ch.icon;
+                  const isSelected = formData.channel.toLowerCase() === ch.id.toLowerCase();
+
+                  return (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      onClick={() => handleChannelSelect(ch.id)}
+                      className={`p-3 rounded-2xl border text-center transition-all duration-200 apple-press cursor-pointer flex flex-col items-center justify-center gap-1.5 ${
+                        isSelected
+                          ? 'bg-primary text-white border-primary shadow-sm scale-[1.02] font-bold ring-2 ring-primary/20'
+                          : 'bg-white border-slate-200 hover:border-primary/40 hover:bg-slate-50 text-slate-700'
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-primary'}`} />
+                      <span className="text-xs leading-tight line-clamp-1">{ch.label.split(' ')[0]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Simulated Channel Live Canvas Preview */}
+            <div className="rounded-3xl border border-slate-200/90 bg-slate-50/70 p-5 space-y-4 shadow-2xs">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <SourceBadge channel={formData.channel} size="md" />
+                  <span className="text-xs font-bold text-slate-700">
+                    {formData.channel} Channel Mockup Simulation
+                  </span>
+                </div>
+                <span className="text-[10px] font-mono uppercase bg-white px-2.5 py-1 rounded-full border border-slate-200 text-slate-500 font-bold">
+                  Live Preview
+                </span>
+              </div>
+
+              {/* Channel-Specific Simulation UI Cards */}
+              {formData.channel.toLowerCase().includes('whatsapp') && (
+                <div className="bg-[#EFEAE2] rounded-2xl p-4 border border-[#DAD2C7] space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#D4C9BC] text-xs font-bold text-[#075E54]">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-[#25D366] text-white flex items-center justify-center text-[10px] font-bold">
+                        W
+                      </div>
+                      <span>WhatsApp Civic Line • {formData.name || '+91 98401 23456'}</span>
+                    </div>
+                    <span className="text-[10px] text-slate-500 font-normal">Encrypted Transmission</span>
+                  </div>
+
+                  {/* WhatsApp Voice Note Player Simulation */}
+                  <div className="bg-white rounded-2xl p-3 border border-slate-200 flex items-center justify-between gap-3 shadow-2xs max-w-md">
+                    <button
+                      type="button"
+                      onClick={() => setIsPlayingAudio(!isPlayingAudio)}
+                      className="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xs apple-press cursor-pointer shrink-0"
+                    >
+                      {isPlayingAudio ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+                    </button>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-1 h-4">
+                        {[40, 60, 30, 90, 45, 80, 55, 70, 35, 85, 65, 50, 75, 40, 95, 30].map((h, i) => (
+                          <span
+                            key={i}
+                            className={`w-1 rounded-full transition-all ${
+                              isPlayingAudio ? 'bg-[#25D366] animate-pulse' : 'bg-slate-300'
+                            }`}
+                            style={{ height: `${h}%` }}
+                          />
+                        ))}
+                      </div>
+                      <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono mt-1">
+                        <span>{isPlayingAudio ? '0:24' : '0:42'}</span>
+                        <span className="text-[#075E54] font-bold">Voice Note Audio</span>
+                      </div>
+                    </div>
+                    <CheckCheck className="w-4 h-4 text-[#34B7F1] shrink-0" />
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-3.5 border border-slate-200 text-xs text-slate-800 shadow-2xs space-y-1">
+                    <div className="text-[10px] font-bold text-slate-400 uppercase">Incoming Voice Transcription:</div>
+                    <p className="font-medium leading-relaxed">{formData.raw_text || 'No text selected...'}</p>
+                  </div>
+                </div>
+              )}
+
+              {formData.channel.toLowerCase().includes('sms') && (
+                <div className="bg-slate-900 rounded-2xl p-4 text-white space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-xs">
+                    <div className="flex items-center gap-2">
+                      <MessageSquare className="w-4 h-4 text-sky-400" />
+                      <span className="font-mono font-bold text-sky-300">To: 1905 (Citizen Toll-Free SMS Gateway)</span>
+                    </div>
+                    <span className="text-[10px] text-slate-400 font-mono">Carrier: Direct Cellular</span>
+                  </div>
+                  <div className="bg-slate-800/90 rounded-2xl p-3.5 border border-slate-700 text-xs space-y-1">
+                    <div className="text-[10px] font-bold text-slate-400 uppercase">From: {formData.name || '+91 94432 88910'}</div>
+                    <p className="font-medium text-slate-100 leading-relaxed font-mono">{formData.raw_text}</p>
+                  </div>
+                </div>
+              )}
+
+              {formData.channel.toLowerCase() === 'voice' && (
+                <div className="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-bold text-blue-900">
+                    <div className="flex items-center gap-2">
+                      <Mic className="w-4 h-4 text-blue-600" />
+                      <span>Toll-Free Grievance Recording #IVR-8821</span>
+                    </div>
+                    <span className="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-mono">1:14 Duration</span>
+                  </div>
+                  <div className="bg-white rounded-2xl p-3.5 border border-blue-200 text-xs text-slate-800 space-y-1 shadow-2xs">
+                    <div className="text-[10px] font-bold text-slate-400 uppercase">Speech-to-Text Transcription:</div>
+                    <p className="font-medium leading-relaxed">{formData.raw_text}</p>
+                  </div>
+                </div>
+              )}
+
+              {formData.channel.toLowerCase().includes('petition') && (
+                <div className="bg-amber-50/60 border border-amber-200/90 rounded-2xl p-4 space-y-2 font-serif">
+                  <div className="flex items-center justify-between text-xs font-bold text-amber-900 border-b border-amber-200 pb-2">
+                    <span>📜 Formal Gram Sabha Petition Representation</span>
+                    <span className="text-[10px] font-mono bg-white px-2 py-0.5 rounded-full border border-amber-300">Signed & Stamped</span>
+                  </div>
+                  <p className="text-xs text-slate-800 leading-relaxed italic p-2 bg-white rounded-xl border border-amber-200">
+                    &quot;{formData.raw_text}&quot;
+                  </p>
+                </div>
+              )}
+
+              {formData.channel.toLowerCase().includes('photo') && (
+                <div className="bg-purple-50/60 border border-purple-200/90 rounded-2xl p-4 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-purple-900">
+                    <div className="flex items-center gap-1.5">
+                      <Camera className="w-4 h-4 text-purple-600" />
+                      <span>Field Photo & Geo-Verification Upload</span>
+                    </div>
+                    <span className="text-[10px] font-mono text-purple-800 bg-white px-2 py-0.5 rounded-full border border-purple-200">
+                      GPS: 25.4121° N, 82.8834° E
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-800 leading-relaxed p-3 bg-white rounded-xl border border-purple-200">
+                    {formData.raw_text}
+                  </p>
+                </div>
+              )}
+
+              {formData.channel.toLowerCase().includes('public meeting') && (
+                <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-amber-900">
+                    <div className="flex items-center gap-1.5">
+                      <Users className="w-4 h-4 text-amber-700" />
+                      <span>Panchayat Town Hall Meeting Resolution</span>
+                    </div>
+                    <span className="text-[10px] font-mono bg-white px-2 py-0.5 rounded-full border border-amber-200 text-amber-800">
+                      Quorum Passed (68 Citizens)
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-800 leading-relaxed p-3 bg-white rounded-xl border border-amber-200">
+                    {formData.raw_text}
+                  </p>
+                </div>
+              )}
+
+              {formData.channel.toLowerCase().includes('gov portal') && (
+                <div className="bg-slate-100 border border-slate-200 rounded-2xl p-4 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+                    <div className="flex items-center gap-1.5">
+                      <Globe className="w-4 h-4 text-primary" />
+                      <span>National Citizen Development Portal Submission</span>
+                    </div>
+                    <span className="text-[10px] font-mono bg-white px-2 py-0.5 rounded-full border border-slate-200 text-slate-600">
+                      Direct Web Form
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-800 leading-relaxed p-3 bg-white rounded-xl border border-slate-200">
+                    {formData.raw_text}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Quick Load Scenario Presets */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  2. Quick Load Multi-Channel Scenarios ({activeNation.country_name})
+                </span>
+                <span className="text-[11px] text-primary font-bold">
+                  Click any scenario to populate
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {filteredSamples.map((sample: any) => (
                   <button
-                    key={idx}
+                    key={sample.id}
                     type="button"
                     onClick={() => handleSelectSample(sample)}
-                    className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-sky-50 text-left text-xs transition-all apple-press cursor-pointer space-y-1 shadow-2xs"
+                    className="p-4 rounded-2xl border border-slate-200/90 bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-300 text-left transition-all apple-press cursor-pointer space-y-2 shadow-2xs group"
                   >
-                    <div className="font-bold text-slate-800 flex items-center justify-between">
-                      <span>{sample.label}</span>
+                    <div className="flex items-center justify-between font-bold text-slate-800 group-hover:text-emerald-950">
+                      <span className="text-xs line-clamp-1">{sample.label}</span>
                       <SourceBadge channel={sample.channel} size="sm" />
                     </div>
-                    <p className="text-[11px] text-slate-500 truncate font-normal">{sample.text}</p>
+                    <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed font-normal">
+                      {sample.text}
+                    </p>
+                    <div className="flex items-center justify-between pt-1 border-t border-slate-200/60 text-[10px] text-slate-400 font-mono">
+                      <span>{sample.district}</span>
+                      <span className="text-emerald-700 font-bold bg-white px-2 py-0.5 rounded-full border border-slate-200">
+                        {sample.badge}
+                      </span>
+                    </div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Main Form */}
-            <form onSubmit={handleSubmit} className="space-y-4 pt-2 border-t border-slate-100">
+            {/* Form Editor & Execution Button */}
+            <form onSubmit={handleSubmit} className="space-y-4 pt-4 border-t border-slate-200">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  3. Fine-Tune Representation & Submit to Pipeline
+                </span>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    BRICS Nation:
+                    Active BRICS Nation:
                   </label>
                   <select
                     value={activeNation.country_code}
@@ -355,7 +718,7 @@ export default function SubmitPage() {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    District / Region:
+                    District / Municipal Boundary:
                   </label>
                   <select
                     value={formData.district}
@@ -370,26 +733,27 @@ export default function SubmitPage() {
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Intake Channel:
+                    Selected Transmission Channel:
                   </label>
                   <select
                     value={formData.channel}
                     onChange={(e) => setFormData({ ...formData, channel: e.target.value })}
-                    className="w-full text-xs p-3 rounded-2xl border border-slate-200 bg-slate-50 font-medium text-slate-900 cursor-pointer focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary focus:outline-none"
+                    className="w-full text-xs p-3 rounded-2xl border border-slate-200 bg-slate-50 font-bold text-slate-900 cursor-pointer focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary focus:outline-none"
                   >
-                    <option value="Voice">🎤 Voice Recording</option>
-                    <option value="Gov Portal">🌐 Citizen Web Portal</option>
-                    <option value="WhatsApp">💬 WhatsApp Grievance</option>
-                    <option value="SMS">📱 SMS Text</option>
-                    <option value="Petition Letter">📜 Written Petition</option>
-                    <option value="Public Meeting">👥 Gram Sabha / Town Hall</option>
+                    <option value="WhatsApp">🟢 WhatsApp Voice / Chat</option>
+                    <option value="SMS">💬 SMS Shortcode 1905</option>
+                    <option value="Voice">🎙️ Toll-Free Voice Helpline</option>
+                    <option value="Petition Letter">📜 Written Petition Letter</option>
+                    <option value="Photo">📷 Geo-Tagged Field Photo</option>
+                    <option value="Public Meeting">👥 Gram Sabha Town Hall</option>
+                    <option value="Gov Portal">🌐 Sovereign Citizen Web Portal</option>
                   </select>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Citizen / Group Name (Optional):
+                  Citizen / Community Submitter Identifier:
                 </label>
                 <input
                   type="text"
@@ -403,10 +767,10 @@ export default function SubmitPage() {
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="block text-xs font-bold text-slate-700">
-                    Grievance Description (Any Language or Script):
+                    Representation Narrative (Any Language, Script, or Dialect):
                   </label>
                   <span className="text-[11px] text-slate-400 font-medium">
-                    Supports Hindi, Tamil, Zulu, Portuguese, etc.
+                    Automatic Google Translation & Script Preservation
                   </span>
                 </div>
                 <textarea
@@ -419,15 +783,15 @@ export default function SubmitPage() {
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-between">
-                <p className="text-[11px] text-slate-400 max-w-sm font-medium">
-                  ⚡ Pipeline runs live Gemini extraction and pluggable compliance checks.
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p className="text-[11px] text-slate-400 font-medium">
+                  ⚡ Pipeline executes 5-stage ingestion: Normalization → Gemini Extraction → Clustering → Evidence Match → Statutory Rule Audit.
                 </p>
 
                 <button
                   type="submit"
                   disabled={!formData.raw_text.trim()}
-                  className="flex items-center gap-2 px-6 py-3 rounded-2xl font-extrabold text-xs uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs hover:shadow-md transition-all apple-press cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl font-extrabold text-xs uppercase tracking-wider bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs hover:shadow-md transition-all apple-press cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   <span>Execute Concord Pipeline</span>
