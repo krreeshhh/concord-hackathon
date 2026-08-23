@@ -110,12 +110,6 @@ export function Header() {
               ))}
             </select>
           </div>
-
-          {/* Clean Sovereign Governance Status Badge */}
-          <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200/80 shadow-2xs">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Human Gov Active</span>
-          </div>
         </div>
       </div>
     </header>
