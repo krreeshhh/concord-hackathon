@@ -82,7 +82,7 @@ export default function DashboardPage() {
       <div className="flex-1 flex max-w-[1600px] w-full mx-auto">
         <Sidebar />
 
-        <main className="flex-1 lg:pl-72 p-4 sm:p-6 lg:p-8 space-y-8 w-full bg-white">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 min-w-0 bg-white">
           {/* Top Bar Header & Controls */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
@@ -96,7 +96,7 @@ export default function DashboardPage() {
               </div>
               <p className="text-xs text-slate-500 mt-1 font-medium">
                 {isConfigured 
-                  ? `Statutory Scheme: ${activeRuleset?.scheme_name} (${activeRuleset?.authority})`
+                  ? `Statutory Scheme: ${activeRuleset?.scheme_name || activeNation?.scheme_name || 'MPLADS (Member of Parliament Local Area Development Scheme)'}${activeRuleset?.authority ? ` (${activeRuleset.authority})` : ''}`
                   : `Jurisdiction ruleset is currently unconfigured. Open-data templates pending integration.`}
               </p>
             </div>

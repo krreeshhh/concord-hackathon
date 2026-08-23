@@ -6,6 +6,7 @@ import { useNation } from '@/contexts/NationContext';
 import { CitizenRequest } from '@/types';
 import { runPipeline } from '@/lib/api';
 import { Header } from '@/components/Header';
+import { CitizenSidebar } from '@/components/CitizenSidebar';
 import { StagedPipelineLoader } from '@/components/StagedPipelineLoader';
 import { SourceBadge } from '@/components/SourceBadge';
 import { EligibilityBadge } from '@/components/EligibilityBadge';
@@ -144,13 +145,17 @@ export default function SubmitPage() {
     <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans">
       <Header />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* Page Title */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 shadow-2xs">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Citizen Public Intake & Compliance Tracer</span>
-          </div>
+      <div className="flex-1 flex max-w-[1600px] w-full mx-auto">
+        <CitizenSidebar onSelectSample={handleSelectSample} samples={nationSamples} />
+
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 min-w-0 bg-white">
+          <div className="max-w-4xl mx-auto space-y-8">
+            {/* Page Title */}
+            <div className="text-center space-y-2">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 shadow-2xs">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Citizen Public Intake & Compliance Tracer</span>
+              </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Submit Community Infrastructure Request
@@ -431,7 +436,9 @@ export default function SubmitPage() {
             </form>
           </div>
         )}
-      </main>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }
