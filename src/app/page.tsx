@@ -22,10 +22,10 @@ export default function HomePage() {
   const { nations, activeNation, setActiveNationCode } = useNation();
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-50/40 text-slate-900 flex flex-col font-sans">
       <Header />
 
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-6 sm:px-10 md:px-16 lg:px-20 py-10 space-y-12">
         {/* Hero Section with Apple-Style Display Typography */}
         <div className="text-center max-w-4xl mx-auto space-y-5 pt-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 text-primary text-xs font-bold border border-sky-200 shadow-2xs">
@@ -210,8 +210,9 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="w-full border-t border-slate-200 py-6 text-center text-xs text-slate-500 bg-white">
-        <div className="max-w-[1600px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-medium">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 md:px-16 lg:px-20 flex flex-col sm:flex-row items-center justify-between gap-2 font-medium">
           <span>Concord • Built for Build with AI Hackathon 2026</span>
+          <span className="text-slate-400">Track 1: Building for Resilience</span>
         </div>
       </footer>
     </div>
