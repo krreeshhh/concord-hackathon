@@ -25,7 +25,7 @@ export function CitizenSidebar({ onSelectSample, samples = [] }: CitizenSidebarP
   const { isOpen, closeSidebar } = useSidebar();
 
   const sidebarContent = (
-    <div className="p-5 space-y-6">
+    <div className="space-y-6">
       {/* Citizen Jurisdiction Banner */}
       <div className="p-4.5 rounded-3xl bg-emerald-50/80 border border-emerald-200/80 space-y-2.5 shadow-2xs">
         <div className="flex items-center justify-between">
@@ -162,8 +162,10 @@ export function CitizenSidebar({ onSelectSample, samples = [] }: CitizenSidebarP
   return (
     <>
       {/* Desktop Persistent Separated Citizen Sidebar Card */}
-      <aside className="hidden lg:flex flex-col w-72 shrink-0 rounded-3xl bg-white border border-slate-200/90 shadow-sm sticky top-[96px] h-[calc(100vh-120px)] justify-between overflow-y-auto">
-        {sidebarContent}
+      <aside className="hidden lg:flex flex-col w-72 shrink-0 rounded-3xl bg-white border border-slate-200/90 shadow-sm sticky top-[96px] h-[calc(100vh-120px)] overflow-hidden">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 sidebar-scrollbar">
+          {sidebarContent}
+        </div>
         {bottomDisclaimer}
       </aside>
 
@@ -177,11 +179,11 @@ export function CitizenSidebar({ onSelectSample, samples = [] }: CitizenSidebarP
 
       {/* Mobile Slide-out Drawer */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col justify-between lg:hidden transition-transform duration-300 ease-in-out shadow-2xl ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col justify-between lg:hidden transition-transform duration-300 ease-in-out shadow-2xl overflow-hidden ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center text-white font-black text-base shadow-xs">
               C
@@ -201,7 +203,7 @@ export function CitizenSidebar({ onSelectSample, samples = [] }: CitizenSidebarP
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 sidebar-scrollbar">
           {sidebarContent}
         </div>
 
